@@ -1,0 +1,16 @@
+{
+  "name": "bangladesh-future-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "render": "remotion render src/index.js FutureBangladesh out/video.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@fontsource/noto-sans-bengali": "5.3.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551"
+  }
+}
