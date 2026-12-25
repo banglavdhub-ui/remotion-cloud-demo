@@ -1,29 +1,23 @@
+
 import React from 'react';
 import {
   AbsoluteFill,
-  continueRender,
-  delayRender,
+  Audio,
+  staticFile,
   interpolate,
   random,
   spring,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+
 import '@fontsource/noto-sans-bengali/700.css';
 
 const fontFamily = 'Noto Sans Bengali';
 
-// Wait until the Bengali font is ready before rendering
-const fontHandle = delayRender('Loading Bengali font');
-document.fonts
-  .load(`700 100px "${fontFamily}"`, 'বাংলাদেশ')
-  .then(() => continueRender(fontHandle));
-
-// Animate whole words, so Bengali letters stay joined correctly
-const LINES = [['এ', 'কেমন', 'হবে'], ['ভবিষ্যতের'], ['বাংলাদেশ?']];
-
 const Stars = () => {
   const frame = useCurrentFrame();
+
   return new Array(70).fill(0).map((_, i) => (
     <div
       key={i}
@@ -44,6 +38,7 @@ const Stars = () => {
 const Sun = () => {
   const frame = useCurrentFrame();
   const top = interpolate(frame, [0, 240], [700, 520]);
+
   return (
     <div
       style={{
@@ -62,8 +57,10 @@ const Sun = () => {
 
 const Skyline = () => {
   const frame = useCurrentFrame();
+
   return new Array(11).fill(0).map((_, i) => {
     const height = 180 + random(`h${i}`) * 260;
+
     return (
       <div
         key={i}
@@ -88,12 +85,34 @@ const Skyline = () => {
 const MetroRail = () => {
   const frame = useCurrentFrame();
   const x = interpolate(frame, [20, 210], [-420, 760]);
+
   return (
     <>
       {[60, 240, 420, 600].map((left) => (
-        <div key={left} style={{position: 'absolute', left, top: 900, width: 18, height: 70, background: '#0d3b36'}} />
+        <div
+          key={left}
+          style={{
+            position: 'absolute',
+            left,
+            top: 900,
+            width: 18,
+            height: 70,
+            background: '#0d3b36',
+          }}
+        />
       ))}
-      <div style={{position: 'absolute', left: 0, top: 892, width: 720, height: 12, background: '#2dffb3'}} />
+
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 892,
+          width: 720,
+          height: 12,
+          background: '#2dffb3',
+        }}
+      />
+
       <div
         style={{
           position: 'absolute',
@@ -116,8 +135,19 @@ const MetroRail = () => {
 
 const River = () => {
   const frame = useCurrentFrame();
+
   return (
-    <div style={{position: 'absolute', left: 0, top: 960, width: 720, height: 320, overflow: 'hidden', background: 'linear-gradient(#0a3550, #020b18)'}}>
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        top: 960,
+        width: 720,
+        height: 320,
+        overflow: 'hidden',
+        background: 'linear-gradient(#0a3550, #020b18)',
+      }}
+    >
       {new Array(28).fill(0).map((_, i) => (
         <div
           key={i}
@@ -138,6 +168,7 @@ const River = () => {
 
 const Drones = () => {
   const frame = useCurrentFrame();
+
   return [0, 1, 2].map((i) => (
     <div
       key={i}
@@ -158,22 +189,52 @@ const Drones = () => {
 const Title = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+
+  const lines = [
+    ['এ', 'কেমন', 'হবে'],
+    ['ভবিষ্যতের'],
+    ['বাংলাদেশ?'],
+  ];
+
   let word = 0;
+
   return (
-    <div style={{position: 'absolute', top: 170, width: 720, textAlign: 'center', fontFamily, fontWeight: 700, color: 'white'}}>
-      {LINES.map((line, row) => (
-        <div key={row} style={{fontSize: row === 0 ? 68 : 100, lineHeight: 1.45}}>
-          {line.map((text) => {
-            const p = spring({frame: frame - 20 - word++ * 14, fps, config: {damping: 14}});
+    <div
+      style={{
+        position: 'absolute',
+        top: 170,
+        width: 720,
+        textAlign: 'center',
+        fontFamily,
+        fontWeight: 700,
+        color: 'white',
+      }}
+    >
+      {lines.map((line, row) => (
+        <div
+          key={row}
+          style={{
+            fontSize: row === 0 ? 68 : 100,
+            lineHeight: 1.45,
+          }}
+        >
+          {line.map((text, index) => {
+            const p = spring({
+              frame: frame - 20 - word++ * 14,
+              fps,
+              config: {damping: 14},
+            });
+
             return (
               <span
-                key={text}
+                key={`${row}-${index}`}
                 style={{
                   display: 'inline-block',
                   margin: '0 9px',
                   opacity: p,
                   transform: `translateY(${(1 - p) * 60}px)`,
-                  textShadow: '0 0 24px rgba(45,255,179,0.8), 0 4px 10px black',
+                  textShadow:
+                    '0 0 24px rgba(45,255,179,0.8), 0 4px 10px black',
                 }}
               >
                 {text}
@@ -188,14 +249,31 @@ const Title = () => {
 
 export const Video = () => {
   const frame = useCurrentFrame();
+
   const zoom = interpolate(frame, [0, 240], [1, 1.07]);
-  const fade = interpolate(frame, [0, 20, 225, 239], [0, 1, 1, 0]);
+
+  const fade = interpolate(
+    frame,
+    [0, 20, 225, 239],
+    [0, 1, 1, 0],
+  );
 
   return (
     <AbsoluteFill style={{background: 'black'}}>
+      <Audio
+        src={staticFile('signature-music.mp3')}
+        volume={0.2}
+      />
+
       <AbsoluteFill style={{opacity: fade}}>
         <AbsoluteFill style={{transform: `scale(${zoom})`}}>
-          <AbsoluteFill style={{background: 'linear-gradient(#030720 0%, #101b4d 45%, #0b6b57 75%)'}} />
+          <AbsoluteFill
+            style={{
+              background:
+                'linear-gradient(#030720 0%, #101b4d 45%, #0b6b57 75%)',
+            }}
+          />
+
           <Stars />
           <Sun />
           <Skyline />
@@ -203,6 +281,7 @@ export const Video = () => {
           <River />
           <Drones />
         </AbsoluteFill>
+
         <Title />
       </AbsoluteFill>
     </AbsoluteFill>
