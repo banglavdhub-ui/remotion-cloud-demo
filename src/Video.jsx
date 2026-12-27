@@ -188,7 +188,7 @@ const Drones = () => {
 
 const Title = () => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const lines = [
     ['এ', 'কেমন', 'হবে'],
@@ -222,7 +222,7 @@ const Title = () => {
             const p = spring({
               frame: frame - 20 - word++ * 14,
               fps,
-              config: {damping: 14},
+              config: { damping: 14 },
             });
 
             return (
@@ -251,22 +251,17 @@ export const Video = () => {
   const frame = useCurrentFrame();
 
   const zoom = interpolate(frame, [0, 240], [1, 1.07]);
-
-  const fade = interpolate(
-    frame,
-    [0, 20, 225, 239],
-    [0, 1, 1, 0],
-  );
+  const fade = interpolate(frame, [0, 20, 225, 239], [0, 1, 1, 0]);
 
   return (
-    <AbsoluteFill style={{background: 'black'}}>
+    <AbsoluteFill style={{ background: 'black' }}>
       <Audio
-        src={staticFile('signature-music.mp3')}
+        src={staticFile('the_silent_meridian.mp3')}
         volume={0.2}
       />
 
-      <AbsoluteFill style={{opacity: fade}}>
-        <AbsoluteFill style={{transform: `scale(${zoom})`}}>
+      <AbsoluteFill style={{ opacity: fade }}>
+        <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
           <AbsoluteFill
             style={{
               background:
